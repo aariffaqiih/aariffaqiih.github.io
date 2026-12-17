@@ -250,12 +250,16 @@ const CONTENT = {
     ],
     experiencePrimary: [
       {
-        role: "Algorithms & Programming Lab Assistant",
+        role: "Algorithms & Programming 1 Lab Assistant",
         org: "Informatics Laboratory, Telkom University Purwokerto",
         period: "September 2026 - Present",
+        badge: "Go · 35 Students",
+        href: "experience/lab-assistant/",
+        cta: "View teaching slides & lab details",
         bullets: [
-          "Teach Algorithms & Programming 1 lab sessions and coach undergraduate cohorts on algorithmic logic and clean problem-solving.",
-          "Mentor students through debugging exercises, data structures fundamentals, and structured code workflows.",
+          "Co-teach Class IF-14-01 (35 undergraduate students, 3 hours/week) in Go (Golang), running live coding demos in VS Code and debugging student logic errors.",
+          "Authored 8 original visual slide decks (72 slides covering Data Types, For-Loop, Struct, Conditionals, While-Loop, and Repeat-Until), including extra Struct sessions beyond the official handbook.",
+          "Manage weekly attendance tracking and grade Guided Journal & Independent Assignments for 16 even-NIM students (paired 50/50 with 1 co-assistant grading 19 odd-NIM students).",
         ],
       },
       {
@@ -600,12 +604,16 @@ const CONTENT = {
     ],
     experiencePrimary: [
       {
-        role: "Asisten Praktikum Algoritma Pemrograman",
+        role: "Asisten Praktikum Algoritma & Pemrograman 1",
         org: "Laboratorium Informatika, Telkom University Purwokerto",
         period: "September 2026 - Sekarang",
+        badge: "Go · 35 Mahasiswa",
+        href: "experience/lab-assistant/",
+        cta: "Lihat detail praktikum & slide materi",
         bullets: [
-          "Mengajar sesi praktikum Algoritma Pemrograman 1 dan melatih logika pemecahan masalah mahasiswa Informatika.",
-          "Mendampingi debugging, pemahaman struktur data dasar, dan alur penulisan kode yang terstruktur.",
+          "Mengajar kelas IF-14-01 (35 mahasiswa, 3 jam/minggu) bersama 1 rekan asisten dengan bahasa Go (Golang), menjelaskan alur kode langsung di VS Code serta mendampingi mahasiswa saat debugging error.",
+          "Membuat sendiri 8 deck slide materi (total 72 slide mencakup Tipe Data, For-Loop, Struct, Percabangan, While-Loop, dan Repeat-Until), termasuk materi Struct tambahan di luar modul resmi.",
+          "Mencatat presensi mingguan serta memeriksa dan menilai Tugas Terbimbing maupun Tugas Mandiri untuk 16 mahasiswa NIM genap (berbagi rata dengan rekan asisten yang menilai 19 mahasiswa NIM ganjil).",
         ],
       },
       {
@@ -709,8 +717,11 @@ let earlierExpanded = false;
 let activeProjectId = null;
 
 function createEntryCard(item) {
-  const article = document.createElement("article");
-  article.className = "entry-card";
+  const card = document.createElement(item.href ? "a" : "article");
+  card.className = item.href ? "entry-card entry-card-link" : "entry-card";
+  if (item.href) {
+    card.href = item.href;
+  }
 
   const head = document.createElement("div");
   head.className = "entry-head";
@@ -746,8 +757,16 @@ function createEntryCard(item) {
     ul.appendChild(li);
   });
 
-  article.append(head, date, ul);
-  return article;
+  card.append(head, date, ul);
+
+  if (item.href && item.cta) {
+    const cta = document.createElement("div");
+    cta.className = "entry-cta";
+    cta.innerHTML = `<span>${item.cta}</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>`;
+    card.appendChild(cta);
+  }
+
+  return card;
 }
 
 function renderProjects() {
