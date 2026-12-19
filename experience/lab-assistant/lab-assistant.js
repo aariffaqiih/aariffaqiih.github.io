@@ -217,59 +217,14 @@ const LAB_CONTENT = {
 };
 
 let currentLang = localStorage.getItem("af-lang") === "id" ? "id" : "en";
-let lastTriggerEl = null;
-
-function openLightbox(src, caption, triggerEl) {
-  lastTriggerEl = triggerEl || null;
-  const modal = document.getElementById("lightboxModal");
-  const img = document.getElementById("lightboxImg");
-  img.src = src;
-  img.alt = caption;
-  document.getElementById("lightboxCap").textContent = caption;
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-  document.getElementById("lightboxCloseBtn").focus();
-}
-
-function closeLightbox() {
-  const modal = document.getElementById("lightboxModal");
-  if (modal.hidden) return;
-  modal.hidden = true;
-  document.body.style.overflow = "";
-  if (lastTriggerEl) {
-    lastTriggerEl.focus();
-    lastTriggerEl = null;
-  }
-}
 
 function renderLabPage() {
   const t = LAB_CONTENT[currentLang];
-  document.documentElement.lang = currentLang;
-  document.getElementById("langLabel").textContent = currentLang.toUpperCase();
+  const { renderI18n, renderStats, renderBullets, openLightbox } = window.SubpageCore;
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (t[key]) el.textContent = t[key];
-  });
-
-  // Stat strip
-  const statStrip = document.getElementById("statStrip");
-  statStrip.innerHTML = "";
-  t.stats.forEach((s) => {
-    const box = document.createElement("div");
-    box.className = "stat-box";
-    box.innerHTML = `<span class="stat-val">${s.val}</span><span class="stat-lbl">${s.lbl}</span>`;
-    statStrip.appendChild(box);
-  });
-
-  // Overview bullets
-  const ovList = document.getElementById("overviewBullets");
-  ovList.innerHTML = "";
-  t.overviewBullets.forEach((b) => {
-    const li = document.createElement("li");
-    li.textContent = b;
-    ovList.appendChild(li);
-  });
+  renderI18n(t, currentLang);
+  renderStats("statStrip", t.stats);
+  renderBullets("overviewBullets", t.overviewBullets);
 
   // Lab photos grid
   const photoGrid = document.getElementById("photoGrid");
@@ -325,47 +280,13 @@ function renderLabPage() {
     slideGrid.appendChild(btn);
   });
 
-  // Syllabus & Grading
-  const sylList = document.getElementById("syllabusBullets");
-  sylList.innerHTML = "";
-  t.syllabusBullets.forEach((b) => {
-    const li = document.createElement("li");
-    li.textContent = b;
-    sylList.appendChild(li);
-  });
-
+  renderBullets("syllabusBullets", t.syllabusBullets);
   document.getElementById("privacyNote").textContent = t.privacyNote;
 }
 
-function initLabInteractions() {
-  const themeBtn = document.getElementById("themeToggle");
-  const syncThemeAria = () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    themeBtn.setAttribute("aria-pressed", String(isDark));
-  };
-  syncThemeAria();
-
-  themeBtn.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("af-theme", next);
-    syncThemeAria();
-  });
-
-  document.getElementById("langToggle").addEventListener("click", () => {
-    currentLang = currentLang === "en" ? "id" : "en";
-    localStorage.setItem("af-lang", currentLang);
-    renderLabPage();
-  });
-
-  document.getElementById("lightboxCloseBtn").addEventListener("click", closeLightbox);
-  document.getElementById("lightboxModal").addEventListener("click", (e) => {
-    if (e.target.id === "lightboxModal") closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-}
-
 renderLabPage();
-initLabInteractions();
+window.SubpageCore.initControls(
+  () => currentLang,
+  (next) => { currentLang = next; },
+  renderLabPage
+);

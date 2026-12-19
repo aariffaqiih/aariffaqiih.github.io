@@ -266,9 +266,13 @@ const CONTENT = {
         role: "AI & Data Optimization Intern",
         org: "Eklipse.gg, Jakarta (WFO)",
         period: "August - September 2026",
+        badge: "LLM Eval · YOLO · SQL",
+        href: "experience/eklipse-gg/",
+        cta: "View engineering work, LLM benchmark & case study",
         bullets: [
-          "Collected, cleaned, and curated training datasets while evaluating and selecting AI models to optimize internal production workflows.",
-          "Analyzed user behavior and product performance metrics into actionable analytical reports to guide product and model iterations.",
+          "Built a Python multi-platform video and frame scraper (Streamlit + yt-dlp) and customized Chrome extension frame-capture tools, collecting 3,140 gaming samples and producing 1,591 YOLO annotations plus 1,016+ highlight clip scores across COD MW4, Madden 27, GTA 5, Minecraft, and meme datasets.",
+          "Benchmarked fastText, polyglot, and 9 LLMs via OpenRouter + DuckDB on Parquet speech transcripts across 6 languages, achieving 92.00% accuracy across 150 manually audited segments (EN/DE/FR/PT/ES/RU).",
+          "Authored SQL engagement-rate CTE queries and automated event-spike alerts in Apache Superset (anonymized under NDA), following a 15-event / 1,609-match MLBB strategic highlight study.",
         ],
       },
       {
@@ -620,9 +624,13 @@ const CONTENT = {
         role: "AI & Data Optimization Intern",
         org: "Eklipse.gg, Jakarta (WFO)",
         period: "Agustus - September 2026",
+        badge: "LLM Eval · YOLO · SQL",
+        href: "experience/eklipse-gg/",
+        cta: "Lihat detail riset AI, benchmark LLM & tooling",
         bullets: [
-          "Mengumpulkan, membersihkan, dan mengkurasi dataset pelatihan sekaligus mengevaluasi serta menyeleksi model AI untuk optimasi workflow internal.",
-          "Menganalisis perilaku pengguna dan performa produk menjadi laporan data yang dapat ditindaklanjuti untuk iterasi produk dan model.",
+          "Membangun aplikasi web scraper video dan frame multi-platform (Streamlit + yt-dlp) serta memodifikasi ekstensi Chrome pengambil frame, mengumpulkan 3.140 data game dan menghasilkan 1.591 anotasi YOLO serta 1.016+ skor klip highlight (COD MW4, Madden 27, GTA 5, Minecraft, dan meme).",
+          "Mengevaluasi performa fastText, polyglot, dan 9 LLM melalui OpenRouter + DuckDB pada dataset transkrip Parquet dalam 6 bahasa, mencapai akurasi 92,00% pada audit manual 150 segmen (EN/DE/FR/PT/ES/RU).",
+          "Menyusun query analitik engagement berbasis SQL dan alert otomatis di Apache Superset (dianonimkan sesuai NDA), serta menyusun studi pra-magang 15 kejadian langka dari 1.609 laga turnamen MLBB.",
         ],
       },
       {
