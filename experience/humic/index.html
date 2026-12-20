@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Developer &amp; UI/UX Designer at HUMIC | ‘Aarif Rahmaan Jalaluddin Faqiih</title>
+  <meta
+    name="description"
+    content="Verified code-level breakdown of the CoE HUMIC Engineering Certificate Web Portal (CetakSertif-FE): Figma UI design, Next.js 14 App Router role groups, Tailwind + Flowbite UI, SheetJS .xlsx client parser, Axios Bearer JWT setup, and honest integration boundary with the team's Express/MySQL API."
+  />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("af-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner subpage-bar">
+      <a class="pill-btn" href="../../" aria-label="Back to portfolio home">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span data-i18n="backHome">Back to Portfolio</span>
+      </a>
+
+      <div class="topbar-actions">
+        <a
+          class="pill-btn"
+          href="../../assets/Aarif_Faqiih_CV.pdf"
+          download="CV_Aarif_Rahmaan_Jalaluddin_Faqiih.pdf"
+          aria-label="Download CV as PDF"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span data-i18n="downloadPdf">Download PDF</span>
+        </a>
+
+        <button
+          type="button"
+          class="pill-btn lang-btn"
+          id="langToggle"
+          aria-label="Switch language between English and Indonesian"
+        >
+          <span id="langLabel">EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="theme-switch"
+          id="themeToggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+        >
+          <span class="theme-thumb" aria-hidden="true">
+            <svg class="icon icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="subpage-hero" aria-label="Experience Overview">
+      <div class="subpage-eyebrow mono" data-i18n="eyebrow">
+        COE HUMIC · BANDUNG WFA · MAY 2025
+      </div>
+      <h1 class="subpage-title" data-i18n="title">
+        Frontend Developer &amp; UI/UX Designer
+      </h1>
+      <p class="subpage-subtitle" data-i18n="subtitle">
+        CoE Human Centric Engineering (HUMIC) · Intern Batch 3 · May 2025
+      </p>
+
+      <div class="stat-strip" id="statStrip"></div>
+    </section>
+
+    <div class="sections">
+      <section class="section-grid" aria-labelledby="sec-overview">
+        <div class="section-label">
+          <h2 id="sec-overview" data-i18n="secOverview">Overview</h2>
+        </div>
+        <div class="section-content">
+          <div class="entry-card">
+            <ul class="entry-bullets" id="overviewBullets"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-grid" aria-labelledby="sec-arch">
+        <div class="section-label">
+          <h2 id="sec-arch" data-i18n="secArch">Architecture</h2>
+        </div>
+        <div class="section-content">
+          <div class="arch-grid-2" id="archGrid"></div>
+        </div>
+      </section>
+
+      <section class="section-grid" aria-labelledby="sec-routes">
+        <div class="section-label">
+          <h2 id="sec-routes" data-i18n="secRoutes">Routes &amp; API</h2>
+        </div>
+        <div class="section-content">
+          <div class="deck-table" id="routesTable"></div>
+        </div>
+      </section>
+
+      <section class="section-grid" aria-labelledby="sec-templates">
+        <div class="section-label">
+          <h2 id="sec-templates" data-i18n="secTemplates">UI Templates</h2>
+        </div>
+        <div class="section-content">
+          <div class="slide-grid-2" id="templateGrid"></div>
+          <p class="privacy-note" id="scopeNote"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 ‘Aarif Rahmaan Jalaluddin Faqiih · Purwokerto, Indonesia</p>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCap">
+    <div class="lightbox-panel">
+      <button type="button" class="modal-close" id="lightboxCloseBtn" aria-label="Close image preview">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p class="lightbox-cap" id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script src="../subpage-common.js"></script>
+  <script src="humic.js"></script>
+</body>
+</html>

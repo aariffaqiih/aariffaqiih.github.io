@@ -305,12 +305,16 @@ const CONTENT = {
         ],
       },
       {
-        role: "Frontend Developer",
+        role: "Frontend Developer & UI/UX Designer",
         org: "HUMIC (Human Centric Engineering Research Center), Bandung (WFA)",
         period: "May 2025",
+        badge: "Next.js 14 · Figma",
+        href: "experience/humic/",
+        cta: "View Next.js architecture, routes & UI templates",
         bullets: [
-          "Built a seminar certificate management dashboard that accelerated certificate issuance workflows.",
-          "Integrated authentication APIs for secure user access and implemented end-to-end application user flows.",
+          "Designed the seminar certificate dashboard UI in Figma (custom red-neutral palette) and built the Next.js 14 App Router + Tailwind CSS + Flowbite frontend (CetakSertif-FE) for CoE HUMIC Intern Batch 3.",
+          "Implemented role-split layouts ((superAdmin) & (user) route groups), template gallery selection, an interactive onboarding modal, and client-side Excel (.xlsx, <= 3 MB) participant parsing with SheetJS + sessionStorage handoff.",
+          "Configured an Axios HTTP client with JWT Bearer token interceptors and 401 session-expiry redirects for the team's Express.js + MySQL backend (UI list views remain on prototype mock state in the repo snapshot).",
         ],
       },
       {
@@ -351,7 +355,7 @@ const CONTENT = {
       },
       {
         name: "Full-Stack Product, Testing & Interactive Systems",
-        desc: "React 19 / TypeScript, Vanilla ES Modules, SolidJS, Vue.js, Flutter (Dart), Streamlit, WebGL 2.0 / Three.js, Vitest & pytest automated suites, Lean 4 formal proofs, Golang, Java REST APIs, Docker, Figma UI/UX, and Postman QA.",
+        desc: "Next.js 14, React 19 / TypeScript, Tailwind CSS, Vanilla ES Modules, SolidJS, Vue.js, Flutter (Dart), Streamlit, WebGL 2.0 / Three.js, Vitest & pytest automated suites, Lean 4 formal proofs, Golang, Java REST APIs, Docker, Figma UI/UX, and Postman QA.",
       },
       {
         name: "Languages & Working Style",
@@ -663,12 +667,16 @@ const CONTENT = {
         ],
       },
       {
-        role: "Frontend Developer",
+        role: "Frontend Developer & UI/UX Designer",
         org: "HUMIC (Human Centric Engineering Research Center), Bandung (WFA)",
         period: "Mei 2025",
+        badge: "Next.js 14 · Figma",
+        href: "experience/humic/",
+        cta: "Lihat arsitektur Next.js, peta rute & template UI",
         bullets: [
-          "Membangun dashboard manajemen sertifikat seminar yang mempercepat proses penerbitan sertifikat.",
-          "Mengintegrasikan API autentikasi untuk keamanan pengguna serta mengimplementasikan alur aplikasi end-to-end.",
+          "Merancang UI/UX dashboard cetak sertifikat di Figma (palet merah-netral HUMIC) dan membangun frontend Next.js 14 App Router + Tailwind CSS + Flowbite (CetakSertif-FE) untuk proyek Intern HUMIC Batch 3.",
+          "Mengimplementasikan layout terpisah per peran (route group (superAdmin) & (user)), galeri template sertifikat, modal panduan interaktif, serta parsing Excel (.xlsx, maks 3 MB) di sisi klien memakai SheetJS + sessionStorage.",
+          "Menyiapkan klien HTTP Axios dengan interceptor JWT Bearer token dan auto-redirect 401 untuk backend Express.js + MySQL milik tim (pada snapshot repo ini tampilan tabel dan histori masih memakai data mock prototipe).",
         ],
       },
       {
@@ -709,7 +717,7 @@ const CONTENT = {
       },
       {
         name: "Full-Stack Product, Testing & Sistem Interaktif",
-        desc: "React 19 / TypeScript, Vanilla ES Modules, SolidJS, Vue.js, Flutter (Dart), Streamlit, WebGL 2.0 / Three.js, otomatisasi uji Vitest & pytest, bukti formal Lean 4, Golang, Java REST API, Docker, Figma UI/UX, dan pengujian Postman.",
+        desc: "Next.js 14, React 19 / TypeScript, Tailwind CSS, Vanilla ES Modules, SolidJS, Vue.js, Flutter (Dart), Streamlit, WebGL 2.0 / Three.js, otomatisasi uji Vitest & pytest, bukti formal Lean 4, Golang, Java REST API, Docker, Figma UI/UX, dan pengujian Postman.",
       },
       {
         name: "Bahasa & Gaya Kerja",

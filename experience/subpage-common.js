@@ -65,6 +65,55 @@
     });
   }
 
+  function renderArchCards(containerId, cards) {
+    const grid = document.getElementById(containerId);
+    if (!grid) return;
+    grid.innerHTML = "";
+    cards.forEach((c) => {
+      const card = document.createElement("article");
+      card.className = "arch-card";
+      const head = document.createElement("div");
+      head.className = "arch-head";
+      const h3 = document.createElement("h3");
+      h3.className = "arch-title";
+      h3.textContent = c.title;
+      const tag = document.createElement("span");
+      tag.className = "arch-tag";
+      tag.textContent = c.badge;
+      head.append(h3, tag);
+
+      const desc = document.createElement("p");
+      desc.className = "arch-desc";
+      desc.textContent = c.desc;
+
+      const ul = document.createElement("ul");
+      ul.className = "entry-bullets";
+      c.items.forEach((it) => {
+        const li = document.createElement("li");
+        li.textContent = it;
+        ul.appendChild(li);
+      });
+      card.append(head, desc, ul);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDatasetRows(containerId, rows) {
+    const table = document.getElementById(containerId);
+    if (!table) return;
+    table.innerHTML = "";
+    rows.forEach((r) => {
+      const row = document.createElement("div");
+      row.className = "deck-row dataset-row";
+      row.innerHTML = `
+        <span class="deck-topic">${r.domain}</span>
+        <span class="deck-slides">${r.volume}</span>
+        <span class="deck-focus">${r.scope}</span>
+      `;
+      table.appendChild(row);
+    });
+  }
+
   function initControls(getLang, setLang, onRender) {
     const themeBtn = document.getElementById("themeToggle");
     const syncThemeAria = () => {
@@ -102,6 +151,8 @@
     renderI18n,
     renderStats,
     renderBullets,
+    renderArchCards,
+    renderDatasetRows,
     initControls,
   };
 })();
